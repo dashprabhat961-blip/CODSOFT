@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Your Next Book</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="library">
+
+        <h1>📚 Find Your Next Book</h1>
+
+        <p class="subtitle">
+            Discover books based on similar genres.
+        </p>
+
+        <div class="search-box">
+
+            <label>Search Book</label>
+
+            <input
+                list="bookOptions"
+                id="bookInput"
+                placeholder="Start typing a book name...">
+
+            <datalist id="bookOptions">
+
+                {% for book in books %}
+
+                <option value="{{ book }}">
+
+                {% endfor %}
+
+            </datalist>
+
+        </div>
+
+        <button onclick="searchBooks()">
+
+            Find Books
+
+        </button>
+
+        <div class="results">
+
+            <h2>📖 Books You May Like</h2>
+
+            <div id="bookContainer">
+
+            </div>
+
+        </div>
+
+    </div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
